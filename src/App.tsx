@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
-import { TopAdvisoryBar } from './components/TopAdvisoryBar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { GalleryLightbox } from './components/GalleryLightbox';
@@ -27,10 +26,7 @@ export const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-parchment-50 text-bark-900 font-sansEng">
-      {/* 1. Top Advisory Bar */}
-      <TopAdvisoryBar />
-
-      {/* 2. Sticky Responsive Navbar */}
+      {/* 1. Sticky Responsive Navbar */}
       <Navbar
         currentTab={currentTab}
         setCurrentTab={setCurrentTab}

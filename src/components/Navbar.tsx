@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, MessageCircle, MapPin, CalendarCheck } from 'lucide-react';
+import { Menu, X, MessageCircle, MapPin, CalendarCheck, Globe } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useLanguage } from '../context/LanguageContext';
 import { RESORT_INFO } from '../data/resortData';
@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   openDirectionsModal,
   openGalleryModal,
 }) => {
-  const { lang, t } = useLanguage();
+  const { lang, toggleLang, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -106,6 +106,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Action Buttons */}
           <div className="hidden lg:flex items-center space-x-2.5">
+            {/* Minimal Language Toggle */}
+            <button
+              onClick={toggleLang}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium font-sansEng text-forest-900 hover:text-forest-950 border border-bamboo-300/80 hover:border-forest-700 rounded-sm bg-linen/50 transition-colors"
+              aria-label="Toggle Language"
+            >
+              <Globe className="w-3.5 h-3.5 text-bamboo-500" />
+              <span>{lang === 'bn' ? 'English' : 'বাংলা'}</span>
+            </button>
+
             <button
               onClick={openDirectionsModal}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-sansEng font-medium text-forest-900 hover:text-forest-950 border border-bamboo-300/80 hover:border-forest-700 rounded-sm bg-linen/50 transition-colors"
@@ -128,8 +138,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile menu controls */}
           <div className="flex md:hidden items-center gap-2">
+            <button
+              onClick={toggleLang}
+              className="px-2 py-1.5 text-xs font-semibold text-forest-900 bg-parchment-100 border border-bamboo-200 rounded-sm flex items-center gap-1"
+              aria-label="Toggle Language"
+            >
+              <Globe className="w-3.5 h-3.5 text-forest-700" />
+              <span>{lang === 'bn' ? 'EN' : 'বাং'}</span>
+            </button>
+
             <a
               href={`https://wa.me/${RESORT_INFO.whatsappNumber}`}
               target="_blank"
@@ -188,6 +207,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="pt-3 border-t border-bamboo-300/60 space-y-2">
+            <button
+              onClick={() => {
+                toggleLang();
+                setMobileMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-sansEng font-medium text-forest-900 border border-bamboo-300 rounded-sm bg-linen/60"
+              aria-label="Toggle Language"
+            >
+              <Globe className="w-3.5 h-3.5 text-forest-700" />
+              <span>{lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}</span>
+            </button>
+
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

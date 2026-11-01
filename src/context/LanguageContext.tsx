@@ -13,15 +13,35 @@ export interface LanguageContextType {
 
 export const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const STORAGE_KEY = 'joljongol_lang_v2';
+const LEGACY_STORAGE_KEY = 'joljongol_lang';
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
-    const saved = localStorage.getItem('joljongol_lang');
-    return (saved === 'en' || saved === 'bn') ? saved : 'bn';
+    try {
+      if (typeof window !== 'undefined' && window.location.search) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryLang = urlParams.get('lang');
+        if (queryLang === 'bn' || queryLang === 'en') return queryLang;
+      }
+      if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      }
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en' || saved === 'bn') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'bn';
   });
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem('joljongol_lang', newLang);
+    try {
+      localStorage.setItem(STORAGE_KEY, newLang);
+    } catch {
+      // ignore
+    }
   };
 
   const toggleLang = () => {
